@@ -1,0 +1,136 @@
+technical:
+  # Technical indicator configurations
+
+  indicators:
+    rsi:
+      # RSI period (standard is 14)
+      period: 14
+
+      # Overbought threshold (signal to sell)
+      overbought: 70
+
+      # Oversold threshold (signal to buy)
+      oversold: 30
+
+    macd:
+      # Fast EMA period
+      fast_period: 12
+
+      # Slow EMA period
+      slow_period: 26
+
+      # Signal line period
+      signal_period: 9
+
+    moving_averages:
+      # Short-term MA period
+      short_period: 10
+
+      # Long-term MA period
+      long_period: 50
+
+      # Type: 'sma' (Simple) or 'ema' (Exponential)
+      ma_type: ema
+
+    bollinger_bands:
+      # Period for calculating bands
+      period: 20
+
+      # Number of standard deviations
+      std_dev: 2
+
+  # Signal generation rules
+  signal_rules:
+    # Require multiple indicators to agree
+    require_multiple_confirmations: true
+
+    # Minimum number of indicators that must agree
+    min_confirmations: 2
+
+    # Weight each indicator in signal calculation
+    indicator_weights:
+      rsi: 0.3
+      macd: 0.3
+      moving_averages: 0.25
+      bollinger_bands: 0.15
+
+sentiment:
+  # Sentiment analysis configuration
+
+  reddit:
+    # Enable Reddit sentiment analysis
+    enabled: true
+
+    # Subreddits to monitor
+    subreddits:
+      - CryptoCurrency
+      - SatoshiStreetBets
+      - CryptoMoonShots
+
+    # How far back to look (in hours)
+    lookback_hours: 24
+
+    # Minimum upvotes for a post to be considered
+    min_upvotes: 10
+
+    # Minimum comments for a post to be considered
+    min_comments: 5
+
+  twitter:
+    # Enable Twitter sentiment analysis
+    # Note: Twitter API v2 is expensive - disabled by default
+    enabled: false
+
+    # Keywords to search for
+    keywords:
+      - "#crypto"
+      - "#memecoin"
+      - "#altcoin"
+
+    # How far back to look (in hours)
+    lookback_hours: 12
+
+    # Minimum likes for a tweet to be considered
+    min_likes: 50
+
+  # Sentiment scoring
+  sentiment_threshold: 0.5  # Positive sentiment > 0.5 = bullish signal
+
+  # Sentiment decay factor (older posts have less weight)
+  decay_factor: 0.9
+
+  # Maximum age of posts to consider (in hours)
+  max_age_hours: 48
+
+volume_momentum:
+  # Volume and momentum analysis
+
+  # Volume spike detection
+  volume:
+    # Volume spike threshold (e.g., 2.0 = 200% of average volume)
+    spike_threshold: 2.0
+
+    # Period for calculating average volume
+    avg_period: 20
+
+    # Minimum volume for a spike to be considered significant
+    min_volume: 1000
+
+  # Momentum indicators
+  momentum:
+    # Momentum calculation period
+    period: 10
+
+    # Rate of change period
+    roc_period: 12
+
+    # Combine with price action
+    combine_with_price_action: true
+
+  # Signal rules
+  signal_rules:
+    # Require both volume spike AND positive momentum
+    require_both: true
+
+    # Confidence boost if both signals present
+    confidence_multiplier: 1.2

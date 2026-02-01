@@ -1,0 +1,98 @@
+trading:
+  # Trading pairs to monitor (Kraken format)
+  # Examples: XXBTZUSD (BTC/USD), SHIBUSDT (SHIB/USDT), DOGEUSD (DOGE/USD)
+  pairs:
+    - SHIBUSDT
+    - DOGEUSD
+
+  # Order types: 'market' or 'limit'
+  # Limit orders reduce slippage but may not fill immediately
+  default_order_type: limit
+
+  # Maximum acceptable slippage percentage
+  max_slippage_pct: 0.5
+
+  # Order timeout in seconds
+  order_timeout_seconds: 30
+
+  # Initial balance for paper trading
+  initial_balance:
+    USD: 10000
+    BTC: 0
+    ETH: 0
+
+risk:
+  # Position sizing
+  # max_position_size_pct: Maximum % of portfolio per single trade
+  # CONSERVATIVE: 1-2% is recommended for meme coins
+  max_position_size_pct: 2.0
+
+  # default_position_size_pct: Default position size when confidence is neutral
+  default_position_size_pct: 1.0
+
+  # Loss limits
+  # stop_loss_pct: Automatic exit when trade loses this %
+  stop_loss_pct: 3.0
+
+  # take_profit_pct: Automatic exit when trade gains this %
+  take_profit_pct: 10.0
+
+  # max_daily_loss_pct: Stop all trading if portfolio loses this % in one day
+  max_daily_loss_pct: 10.0
+
+  # max_drawdown_pct: Emergency stop if portfolio drops this % from peak
+  max_drawdown_pct: 20.0
+
+  # Trading limits
+  # max_trades_per_day: Prevent overtrading
+  max_trades_per_day: 20
+
+  # cooldown_minutes: Wait time between trades for same pair
+  cooldown_minutes: 15
+
+  # Portfolio management
+  # min_reserve_balance: Keep this much USD in reserve (don't trade it)
+  min_reserve_balance: 100
+
+strategy:
+  # Strategy weights for signal aggregation
+  # Must sum to 1.0
+  weights:
+    technical: 0.5
+    sentiment: 0.3
+    volume_momentum: 0.2
+
+  # Signal thresholds
+  # buy_threshold: Only execute BUY if combined signal confidence > this value
+  # Higher = more conservative (fewer trades, higher confidence)
+  buy_threshold: 0.7
+
+  # sell_threshold: Only execute SELL if combined signal confidence < this value
+  # More negative = more conservative
+  sell_threshold: -0.7
+
+  # Require multiple strategy confirmations
+  require_multiple_confirmations: true
+  min_confirmations: 2
+
+backtesting:
+  # Historical data date range
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+
+  # Initial balance for backtest
+  initial_balance: 10000
+
+  # Data source: 'kraken' (API) or 'csv' (local files)
+  data_source: kraken
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+
+  # Log rotation
+  rotation: "1 day"
+  retention: "30 days"
+
+  # Serialize to JSON for structured logging
+  serialize: true
